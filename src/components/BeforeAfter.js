@@ -26,7 +26,7 @@ const BeforeAfter = () => {
       afterImg: "generated-image_4_p4fccm"
     }
   ];
-  const slides = t('beforeAfter.slides', { returnObjects: true });
+  const slides = t('revamp.beforeAfter.slides', { returnObjects: true });
 
   const handlePrev = () => {
     setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -37,26 +37,22 @@ const BeforeAfter = () => {
   };
 
   return (
-    <section className="bg-blue-200 py-12">
-      <div className="max-w-6xl mx-auto px-4">
+    <section className="bg-[#e7f7f8] py-16 md:py-24">
+      <div className="section-shell py-0">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="mb-12 max-w-2xl"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-2">
-            {t('beforeAfter.title')}
-          </h2>
-          <p className="text-gray-600 text-md md:text-xl">
-            {t('beforeAfter.subtitle')}
-          </p>
+          <h2 className="text-3xl leading-tight text-[#063b59] sm:text-4xl md:text-5xl">{t('revamp.beforeAfter.title')}</h2>
+          <p className="mt-4 text-base leading-7 text-[#4f6470] md:text-lg">{t('revamp.beforeAfter.description')}</p>
         </motion.div>
 
         {/* Two Column Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           {/* Left Column - Carousel */}
           <div className="flex flex-col items-center order-2 lg:order-1">
             <motion.div
@@ -80,6 +76,10 @@ const BeforeAfter = () => {
                 }}
               />
             </motion.div>
+
+            <p className="mt-4 max-w-[560px] text-center text-xs leading-5 text-[#4f6470]">
+              {t('revamp.beforeAfter.disclaimer')}
+            </p>
 
             {/* Prev/Next buttons below slider */}
             <div className="flex justify-center items-center mt-6 space-x-4">
@@ -112,18 +112,18 @@ const BeforeAfter = () => {
           </div>
 
           {/* Right Column - Details Box */}
-          <div className="bg-gray-900 rounded-3xl py-6 md:py-12 px-4 sm:px-6 lg:px-8 order-1 lg:order-2">
-            <h3 className="text-xl md:text-4xl font-semibold text-white mb-2">
+          <div className="order-1 rounded-3xl bg-[#063b59] px-6 py-8 sm:px-10 sm:py-12 lg:order-2">
+            <h3 className="text-3xl font-semibold text-white md:text-4xl">
               {slides[current].title}
             </h3>
             <div className="space-y-4">
               <div>
-                <h4 className="text-md md:text-xl text-red-600">{slides[current].beforeTitle}</h4>
-                <p className="text-white text-sm md:text-xl">{slides[current].beforeDescription}</p>
+                <h4 className="text-base font-bold text-[#a5e5e8] md:text-lg">{slides[current].beforeTitle}</h4>
+                <p className="mt-2 text-sm leading-7 text-white/80 md:text-lg">{slides[current].beforeDescription}</p>
               </div>
               <div>
-                <h4 className="text-md md:text-xl text-green-600">{slides[current].afterTitle}</h4>
-                <p className="text-white text-sm md:text-xl">{slides[current].afterDescription}</p>
+                <h4 className="text-base font-bold text-[#a5e5e8] md:text-lg">{slides[current].afterTitle}</h4>
+                <p className="mt-2 text-sm leading-7 text-white/80 md:text-lg">{slides[current].afterDescription}</p>
               </div>
             </div>
           </div>

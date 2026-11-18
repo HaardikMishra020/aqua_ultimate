@@ -6,15 +6,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#B2E0EA',
-        accent: '#4A90E2',
-        text: '#1A1A1A',
+        primary: '#E7F7F8',
+        accent: '#00A6B5',
+        text: '#063B59',
         background: '#FFFFFF',
-        backgroundLight: '#F7F7F7',
+        backgroundLight: '#F4FBFB',
       },
       fontFamily: {
-        'inter': ['Inter', 'sans-serif'],
-        'poppins': ['Poppins', 'sans-serif'],
+        'inter': ['Onest', 'sans-serif'],
+        'poppins': ['Onest', 'sans-serif'],
       },
       fontWeight: {
         'light': 300,

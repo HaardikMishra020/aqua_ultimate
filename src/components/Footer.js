@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Facebook,  Instagram,  Send, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Youtube } from 'lucide-react';
 import { cld } from '../utils/cloudinary';
 import {AdvancedImage} from '@cloudinary/react';
 import { scale } from "@cloudinary/url-gen/actions/resize";
@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const sectionHref = (hash) => (pathname === '/' ? hash : `/${hash}`);
 
   const socialLinks = [
     { icon: Facebook, href: 'https://www.facebook.com/people/Aqua-Ultimate-Softening-solution/100054273500171', label: 'Facebook' },
@@ -18,7 +20,7 @@ const Footer = () => {
   const cldImg=cld.image('logo_geplrr').format("auto").quality("auto").resize(scale().width(100))
 
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-[#063b59] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -27,21 +29,19 @@ const Footer = () => {
               <AdvancedImage cldImg={cldImg} className="w-8 h-auto object-contain mr-3" />
               <span className="font-bold text-xl">Aqua Ultimate</span>
             </div>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              {t('footer.companyDesc')}
-            </p>
+            <p className="mb-6 leading-relaxed text-white/75">{t('revamp.footer.companyDesc')}</p>
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <div className="flex items-center text-gray-400">
+              <a href="tel:+919219265755" className="flex items-center text-white/75 hover:text-white">
                 <Phone size={16} className="mr-3" />
-                <span>+91 - 7217438330</span>
-              </div>
-              <div className="flex items-center text-gray-400">
+                <span>+91-9219265755</span>
+              </a>
+              <div className="flex items-center text-white/75">
                 <Mail size={16} className="mr-3" />
                 <span>aquaultimate11@gmail.com</span>
               </div>
-              <div className="flex items-center text-gray-400">
+              <div className="flex items-center text-white/75">
                 <MapPin size={16} className="mr-3" />
                 <span>Agra, Uttar Pradesh, India</span>
               </div>
@@ -52,10 +52,11 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-6">{t('footer.product')}</h3>
             <ul className="space-y-3">
-              <li><a href="#how-it-works" className="text-gray-400 hover:text-white transition-colors">{t('howItWorks.title')}</a></li>
-              <li><a href="#features" className="text-gray-400 hover:text-white transition-colors">{t('featuresBar.title')}</a></li>
-              <li><a href="#reviews" className="text-gray-400 hover:text-white transition-colors">{t('testimonials.title')}</a></li>
-              <li><a href="#pricing" className="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+              <li><a href={sectionHref('#model-comparison')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.models')}</a></li>
+              <li><a href={sectionHref('#how-it-works')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.installationGuidance')}</a></li>
+              <li><a href={sectionHref('#reviews')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.customerStories')}</a></li>
+              <li><a href={sectionHref('#products')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.productRange')}</a></li>
+              <li><Link to="/blog" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.guides')}</Link></li>
             </ul>
           </div>
 
@@ -63,30 +64,18 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-6">{t('footer.support')}</h3>
             <ul className="space-y-3">
-              <li><a href="#additional-info" className="text-gray-400 hover:text-white transition-colors">{t('additionalInfo.options.2.title')}</a></li>
-              <li><a href="#additional-info" className="text-gray-400 hover:text-white transition-colors">{t('additionalInfo.options.1.title')}</a></li>
-              <li><a href="#faqs" className="text-gray-400 hover:text-white transition-colors">Customer Support</a></li>
-              <li><a href="#faqs" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+              <li><a href={sectionHref('#additional-info')} className="text-white/75 hover:text-white transition-colors">Installation details</a></li>
+              <li><a href={sectionHref('#additional-info')} className="text-white/75 hover:text-white transition-colors">Warranty details</a></li>
+              <li><a href={sectionHref('#faqs')} className="text-white/75 hover:text-white transition-colors">Customer support</a></li>
+              <li><a href={sectionHref('#faqs')} className="text-white/75 hover:text-white transition-colors">FAQs</a></li>
             </ul>
           </div>
 
           {/* Newsletter */}
           <div>
-            <h3 className="font-semibold text-lg mb-6">{t('footer.newsletterTitle')}</h3>
-            <p className="text-gray-400 mb-6">
-              {t('footer.newsletterDesc')}
-            </p>
-            
-            <div className="flex">
-              <input
-                type="email"
-                placeholder={t('footer.newsletterPlaceholder')}
-                className="flex-1 px-4 py-3 rounded-l-full bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              <button className="px-6 py-3 bg-primary text-accent rounded-r-full hover:bg-accent hover:text-white transition-colors">
-                <Send size={20} />
-              </button>
-            </div>
+            <h3 className="font-semibold text-lg mb-3">{t('revamp.footer.supportTitle')}</h3>
+            <p className="text-white/75 mb-6">{t('revamp.footer.supportDesc')}</p>
+            <a href="https://wa.me/919219265755?text=Hi!%20I%20need%20help%20with%20Aqua%20Ultimate." target="_blank" rel="noreferrer" className="button border border-white/60 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#063b59]">{t('revamp.common.whatsappUs')}</a>
 
             {/* Social Links */}
             <div className="flex space-x-4 mt-6">
@@ -94,7 +83,7 @@ const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-accent transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-[#063b59] transition-colors"
                   aria-label={social.label}
                   target="_blank"
                   rel="noreferrer"
@@ -112,15 +101,15 @@ const Footer = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="border-t border-gray-800 mt-12 pt-8"
+          className="border-t border-white/20 mt-12 pt-8"
         >
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-gray-400 text-sm mb-4 md:mb-0">
-              {t('footer.copyright')}
+            <div className="text-white/65 text-sm mb-4 md:mb-0">
+              © 2026 Aqua Ultimate. All rights reserved.
             </div>
             <div className="flex space-x-6 text-sm">
-              <Link to="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
-              <Link to="/disclaimer" className="text-gray-400 hover:text-white transition-colors">{t('footer.disclaimer')}</Link>
+              <Link to="/privacy-policy" className="text-white/65 hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
+              <Link to="/disclaimer" className="text-white/65 hover:text-white transition-colors">{t('footer.disclaimer')}</Link>
             </div>
           </div>
         </motion.div>

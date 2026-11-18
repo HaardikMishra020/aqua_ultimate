@@ -262,5 +262,13 @@
         "privacyPolicy": "গোপনীয়তা নীতি",
         "disclaimer": "দায়িত্ব অস্বীকার",
         "copyright": "© 2025 Aqua Ultimate. সর্বস্বত্ব সংরক্ষিত।"
+    },
+    "revamp": {
+      "modelComparison": {
+        "models": {
+          "wc-650": { "homeFit": "Suitable for homes up to 2 BHK", "motorFit": "Compatible with tank-filling pumps up to 1 HP" },
+          "wc-1000": { "homeFit": "Suitable for homes larger than 2 BHK", "motorFit": "Compatible with tank-filling pumps up to 2 HP" }
+        }
+      }
     }
 }

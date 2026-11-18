@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 export default function Disclaimer() {
   const { t } = useTranslation();
   return (
-    <section className="relative bg-gray-50 py-12">
+    <section className="relative bg-[#f4fbfb] px-4 pb-12 pt-28 sm:px-6">
       {/* Overlay Card */}
-      <div className="relative max-w-6xl mx-auto bg-text rounded-2xl shadow-lg p-8 text-center">
+      <div className="relative mx-auto max-w-4xl rounded-2xl bg-[#063b59] p-6 text-center shadow-[0_16px_40px_rgba(6,59,89,0.18)] sm:p-10">
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

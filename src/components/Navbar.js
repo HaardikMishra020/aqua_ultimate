@@ -1,187 +1,68 @@
-import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link } from "react-router-dom";
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { cld } from '../utils/cloudinary';
-import {AdvancedImage} from '@cloudinary/react';
-import { scale } from "@cloudinary/url-gen/actions/resize";
+import { AdvancedImage } from '@cloudinary/react';
+import { scale } from '@cloudinary/url-gen/actions/resize';
+import { SUPPORT_PHONE, getWhatsAppUrl } from '../data/products';
+import { useTranslation } from 'react-i18next';
 
-const Navbar = ({home}) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const links = [
+  { key: 'models', href: '#model-comparison' },
+  { key: 'howItWorks', href: '#how-it-works' },
+  { key: 'reviews', href: '#reviews' },
+  { key: 'support', href: '#additional-info' },
+];
+
+const Navbar = ({ home }) => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { t } = useTranslation();
+  const logo = cld.image('logo_geplrr').format('auto').quality('auto').resize(scale().width(96));
+  const { pathname } = useLocation();
+  const sectionHref = (hash) => (home ? hash : `/${hash}`);
+  const translatedLinks = links.map((link) => ({ ...link, label: t(`revamp.navigation.${link.key}`) }));
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const { i18n } = useTranslation();
-  const [showLangDropdown, setShowLangDropdown] = useState(false);
-  const { t } = useTranslation();
-  // Supported languages
-  const languages = [
-    { code: 'en', label: 'EN' },
-    { code: 'hi', label: 'हिंदी' },
-    { code: 'te', label: 'తెలుగు' },
-    { code: 'ta', label: 'தமிழ்' },
-    { code: 'gu', label: 'ગુજરાતી' },
-    { code: 'bn', label: 'বাংলা' }
-  ];
-  const navLinks = [
-    { name: t('navbar.products'), href: '#products' },
-    { name: t('navbar.howItWorks'), href: '#how-it-works' },
-    { name: t('navbar.reviews'), href: '#reviews' },
-    { name: t('navbar.contact'), href: '#additional-info' },
-  ];
-
-  const handleLanguageChange = (lng) => {
-    i18n.changeLanguage(lng);
-    setShowLangDropdown(false);
-  };
-
-  const cldImg=cld.image('logo_geplrr').format("auto").quality("auto").resize(scale().width(100))
+  const close = () => setOpen(false);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-black/95 backdrop-blur-md' : 'bg-black'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <a href="/">
-          <div className="flex-shrink-0">
-            <div className="flex items-center">
-              <AdvancedImage cldImg={cldImg} className="w-12 h-auto object-contain mr-3"/>
-              <div className="flex flex-col leading-tight">
-                <span className="text-white font-bold text-md md:text-2xl font-cinzel">AQUA ULTIMATE</span>
-                {/* <span className="text-white text-xs md:text-sm font-league">SOFTENING SOLUTIONS</span> */}
-              </div>
-              
-            </div>
-          </div>
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              <Link to="/" className='text-white ml-4'>{t('navbar.home')}</Link>
-              {home &&
-              navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-white px-3 py-2 rounded-md text-md font-medium transition-colors duration-200"
-                >
-                  {link.name}
-                </a>
-              ))
-              }
-              <Link to="/about" className="text-white ml-4">{t('navbar.about')}</Link>
-              {/* Language Switcher Dropdown */}
-              <div className="ml-6 relative">
-                <button
-                  onClick={() => setShowLangDropdown((prev) => !prev)}
-                  className="px-2 py-1 rounded text-sm font-semibold border bg-transparent text-white border-white/40 flex items-center focus:outline-none"
-                >
-                  {languages.find(l => l.code === i18n.language)?.label || 'EN'}
-                  <svg className="ml-1 w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                {showLangDropdown && (
-                  <div className="absolute right-0 mt-2 w-28 bg-white rounded shadow-lg z-50">
-                    {languages.map(lang => (
-                      <button
-                        key={lang.code}
-                        onClick={() => handleLanguageChange(lang.code)}
-                        className={`block w-full text-left px-4 py-2 text-sm ${i18n.language === lang.code ? 'bg-gray-200 font-bold' : 'hover:bg-gray-100'}`}
-                      >
-                        {lang.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Desktop Icons */}
-          {/* <div className="hidden md:flex items-center space-x-4">
-            <button className="text-gray-300 hover:text-white p-2 rounded-md transition-colors duration-200">
-              <Search size={20} />
-            </button>
-            <button className="text-gray-300 hover:text-white p-2 rounded-md transition-colors duration-200">
-              <ShoppingCart size={20} />
-            </button>
-          </div> */}
-
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
-            {/* Language Switcher Dropdown for Mobile */}
-            <div className="relative">
-              <button
-                onClick={() => setShowLangDropdown((prev) => !prev)}
-                className="px-2 py-1 rounded text-xs font-semibold border bg-transparent text-white border-white/40 flex items-center focus:outline-none"
-              >
-                {languages.find(l => l.code === i18n.language)?.label || 'EN'}
-                <svg className="ml-1 w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </button>
-              {showLangDropdown && (
-                <div className="absolute right-0 mt-2 w-28 bg-white rounded shadow-lg z-50">
-                  {languages.map(lang => (
-                    <button
-                      key={lang.code}
-                      onClick={() => handleLanguageChange(lang.code)}
-                      className={`block w-full text-left px-4 py-2 text-xs ${i18n.language === lang.code ? 'bg-gray-200 font-bold' : 'hover:bg-gray-100'}`}
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-300 hover:text-white p-2 rounded-md transition-colors duration-200"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition ${scrolled ? 'border-[#d7e4e8] bg-white/95 shadow-[0_6px_24px_rgba(6,59,89,0.08)] backdrop-blur' : 'border-transparent bg-white'}`}>
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <Link to="/" className="flex items-center gap-2 text-[#063b59]" onClick={close} aria-label="Aqua Ultimate home">
+          <AdvancedImage cldImg={logo} alt="" className="h-10 w-10 object-contain brightness-0 saturate-100" />
+          <span className="text-lg font-extrabold tracking-[-0.04em] sm:text-xl">AQUA ULTIMATE</span>
+        </Link>
+        <div className="hidden items-center gap-7 lg:flex">
+          {translatedLinks.map((link) => <a key={link.href} href={sectionHref(link.href)} className="text-sm font-semibold text-[#254957] transition hover:text-[#00a6b5]">{link.label}</a>)}
+          <Link to="/blog" className="text-sm font-semibold text-[#254957] transition hover:text-[#00a6b5]">{t('revamp.navigation.guides')}</Link>
+          <Link to="/about" aria-current={pathname === '/about' ? 'page' : undefined} className="text-sm font-semibold text-[#254957] transition hover:text-[#00a6b5]">{t('revamp.navigation.about')}</Link>
         </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-md border-t border-gray-800">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          <Link to="/" className="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">{t('navbar.home')}</Link>
-            {home && navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
-            
-            <Link to="/about" className="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">{t('navbar.about')}</Link>
-            {/* <div className="flex items-center space-x-4 pt-4 border-t border-gray-800 mt-4">
-              <button className="text-gray-300 hover:text-white p-2 rounded-md transition-colors duration-200">
-                <Search size={20} />
-              </button>
-              <button className="text-gray-300 hover:text-white p-2 rounded-md transition-colors duration-200">
-                <ShoppingCart size={20} />
-              </button>
-            </div> */}
-          </div>
+        <div className="hidden items-center gap-4 md:flex">
+          <a className="text-sm font-bold text-[#063b59] hover:text-[#00a6b5]" href={`tel:${SUPPORT_PHONE}`}>+91-9219265755</a>
+          {home ? <a className="button button--primary min-h-0 rounded-lg px-4 py-2.5" href="#model-comparison">{t('revamp.navigation.viewModels')}</a> : <Link className="button button--primary min-h-0 rounded-lg px-4 py-2.5" to="/#model-comparison">{t('revamp.navigation.viewModels')}</Link>}
         </div>
-      )}
-    </nav>
+        <button className="rounded-lg p-2 text-[#063b59] md:hidden" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+      {open && <div id="mobile-nav" className="border-t border-[#d7e4e8] bg-white px-4 py-4 md:hidden">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <Link to="/" onClick={close} className="rounded-lg px-3 py-3 font-semibold text-[#063b59] hover:bg-[#e7f7f8]">{t('navbar.home')}</Link>
+          {translatedLinks.map((link) => <a key={link.href} href={sectionHref(link.href)} onClick={close} className="rounded-lg px-3 py-3 font-semibold text-[#063b59] hover:bg-[#e7f7f8]">{link.label}</a>)}
+          <Link to="/blog" onClick={close} className="rounded-lg px-3 py-3 font-semibold text-[#063b59] hover:bg-[#e7f7f8]">{t('revamp.navigation.guides')}</Link>
+          <Link to="/about" onClick={close} className="rounded-lg px-3 py-3 font-semibold text-[#063b59] hover:bg-[#e7f7f8]">{t('revamp.navigation.about')}</Link>
+          <a href={`tel:${SUPPORT_PHONE}`} className="mt-2 inline-flex items-center gap-2 rounded-lg px-3 py-3 font-bold text-[#063b59]"><Phone size={18} aria-hidden="true" /> +91-9219265755</a>
+          <a href={getWhatsAppUrl()} target="_blank" rel="noreferrer" onClick={close} className="inline-flex items-center gap-2 rounded-lg px-3 py-3 font-bold text-[#063b59]"><MessageCircle size={18} aria-hidden="true" /> {t('revamp.common.whatsappUs')}</a>
+        </div>
+      </div>}
+    </header>
   );
 };
 
-export default Navbar; 
+export default Navbar;

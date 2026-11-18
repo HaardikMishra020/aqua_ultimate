@@ -1,74 +1,30 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useMediaQuery } from 'react-responsive';
-
 
 const WaterConditionerInfo = () => {
-  const { t } = useTranslation();
-  const ref = useRef();
-  const isMobile = useMediaQuery({ maxWidth: 1024 });
-  const [play, setPlay] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setPlay(true); // start loading video when section is visible
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-
-    return () => observer.disconnect();
-  }, []);
-
+  const [playVideo, setPlayVideo] = useState(false);
   const videoId = 'pmBFATVfSUw';
+  const { t } = useTranslation();
 
   return (
-    <section className="bg-blue-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="bg-gray-900 max-w-6xl mx-auto rounded-3xl shadow-lg backdrop-blur-md p-6 md:p-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
-
-        {/* Left Side: Text */}
-        <div className="flex-1 w-full md:w-1/2 text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            {t('waterConditionerInfo.title')}
-          </h2>
-          <p className="text-lg text-white leading-relaxed">
-            {t('waterConditionerInfo.description')}
-          </p>
+    <section className="bg-[#063b59]">
+      <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]">
+        <div>
+          <h2 className="text-3xl leading-tight text-white sm:text-4xl">{t('waterConditionerInfo.title')}</h2>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">{t('waterConditionerInfo.description')}</p>
         </div>
-
-        {/* Right Side: Video */}
-        <div className="flex-1 w-full md:w-1/2 flex justify-center">
-          <div
-            ref={ref}
-            className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-xl border border-blue-200 bg-gradient-to-br from-white/60 to-blue-50 backdrop-blur-lg aspect-w-16 aspect-h-9"
-          >
-            {/* Always show thumbnail until iframe is loaded */}
-            <img
-              src={`https://img.youtube.com/vi/${videoId}/${isMobile ? 'mqdefault' : 'maxresdefault'}.jpg`}
-              alt={t('waterConditionerInfo.title')}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                videoLoaded ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-
-            {play && (
-              <iframe
-                className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
-                  videoLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}`}
-                title={t('waterConditionerInfo.title')}
-                allow="autoplay; encrypted-media"
-                allowFullScreen
-                onLoad={() => setVideoLoaded(true)}
-              />
-            )}
+        <div className="overflow-hidden rounded-2xl border border-white/20 bg-[#0b2e43] shadow-[0_20px_40px_rgba(0,0,0,0.22)]">
+          <div className="relative min-h-[240px] w-full sm:min-h-[340px] lg:min-h-[400px]">
+          {playVideo ? (
+            <iframe className="absolute inset-0 block h-full w-full" src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`} title={t('revamp.waterInfo.videoTitle')} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+          ) : (
+            <button type="button" className="group absolute inset-0 block w-full overflow-hidden text-left" onClick={() => setPlayVideo(true)} aria-label={t('revamp.waterInfo.playVideo')}>
+              <img src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`} alt={t('revamp.waterInfo.previewAlt')} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+              <span className="absolute inset-0 bg-[#063b59]/35" />
+              <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#063b59] shadow-lg"><Play size={30} aria-hidden="true" /></span></span>
+            </button>
+          )}
           </div>
         </div>
       </div>

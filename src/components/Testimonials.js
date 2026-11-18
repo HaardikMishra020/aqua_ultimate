@@ -1,218 +1,61 @@
-import React, { useState} from 'react';
-import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { Star} from 'lucide-react';
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { cld } from '../utils/cloudinary';
-import {AdvancedImage} from '@cloudinary/react';
-import { scale } from "@cloudinary/url-gen/actions/resize";
-import { useSwipeable } from "react-swipeable";
-
+import { AdvancedImage } from '@cloudinary/react';
+import { scale } from '@cloudinary/url-gen/actions/resize';
+import { useTranslation } from 'react-i18next';
+import { useSwipeable } from 'react-swipeable';
 
 const Testimonials = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [active, setActive] = useState(0);
   const { t } = useTranslation();
-
-  const testimonials = [
-    {
-      name: 'Mr. Harish Kumar',
-      rating: 5,
-      text: t('testimonials.reviews.harishKumar'),
-      avatar: 'HK',
-      img:'1000008624_czfotd',
-      videoUrl:null,
-    },
-    {
-      name: 'Mr. Anil Solanki',
-      rating: 5,
-      text: t('testimonials.reviews.anilSolanki'),
-      avatar: 'AS',
-      img:'1000008625_tiufyj',
-      videoUrl:null,
-    },
-    {
-      name: 'Mr Vinod Bhadauria',
-      rating: 4,
-      text: t('testimonials.reviews.vinodBhadauria'),
-      avatar: 'VB',
-      img:'1000008626_j98isl',
-      videoUrl:null,
-    },
-    {
-      name: 'Ms. Swati Singh',
-      rating: 5,
-      text: t('testimonials.reviews.swatiSingh'),
-      avatar: 'SS',
-      img:null,
-      videoUrl:'https://www.youtube.com/embed/yDxKwhVQ-C0?si=Crj6zvqzSVl1CMso&amp;start=0',
-    }
-  ];
-
-  // useEffect(() => {
-  //   const timer = setInterval(() => {
-  //     setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  //   }, 20000);
-
-  //   return () => clearInterval(timer);
-  // }, [testimonials.length]);
-
-  const handlePrev = () => {
-    setCurrentTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
-  };
-
-  const handlers = useSwipeable({
-    onSwipedLeft: handleNext,   // swipe left → go next
-    onSwipedRight: handlePrev,  // swipe right → go prev
-    preventDefaultTouchmoveEvent: true,
-    trackMouse: true, // allows drag with mouse also
-  });
-
-  const cldImg=cld.image(`${testimonials[currentTestimonial].img}`).format("auto").quality("auto").resize(scale().width(700))
+  const testimonials = t('revamp.testimonials.items', { returnObjects: true }).map((item, index) => ({
+    ...item,
+    imageId: ['1000008624_czfotd', '1000008625_tiufyj', '1000008626_j98isl'][index],
+    videoUrl: index === 3 ? 'https://www.youtube.com/embed/yDxKwhVQ-C0?rel=0' : null,
+  }));
+  const testimonial = testimonials[active];
+  const image = testimonial.imageId ? cld.image(testimonial.imageId).format('auto').quality('auto').resize(scale().width(800)) : null;
+  const previous = () => setActive((active - 1 + testimonials.length) % testimonials.length);
+  const next = () => setActive((active + 1) % testimonials.length);
+  const handlers = useSwipeable({ onSwipedLeft: next, onSwipedRight: previous, preventScrollOnSwipe: true, trackMouse: true });
 
   return (
-    <section id="reviews" className="py-12 bg-blue-200">
-      <div {...handlers} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-text mb-4">
-            {t('testimonials.title')}
-          </h2>
-          <p className="text-gray-600 text-md md:text-xl max-w-3xl mx-auto">
-            {t('testimonials.subtitle')}
-          </p>
-        </motion.div>
-
-        <div className="relative max-w-4xl mx-auto">
-          {/* Testimonial Card */}
-          <motion.div
-            key={currentTestimonial}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="card p-8 md:p-12 text-center relative bg-gray-900"
-            id="testimonial-card"
-          >
-            <div className='flex flex-col sm:flex-row items-center'>
-              {testimonials[currentTestimonial].img ?
-            <div>
-              <AdvancedImage key={cldImg} cldImg={cldImg}
-                className="w-full h-full object-cover my-5"
-              />
-            </div>:
-            <div>
-              <iframe
-                className="w-[50vw] md:w-[10vw] h-[40vh] aspect-video rounded-2xl shadow-lg my-5"
-                src={testimonials[currentTestimonial].videoUrl}
-                title='video'
-                frameBorder="0"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
-
-            </div>
-            }
-            <div>
-            {/* Quote Icon */}
-            {/* <div className="absolute top-6 left-6 text-primary opacity-20">
-              <Quote size={48} />
-            </div> */}
-
-            {/* Rating */}
-            <div className="flex justify-center ml-6 mb-6">
-              {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                <Star key={i} size={24} className="text-yellow-400 fill-current" />
-              ))}
-            </div>
-
-            {/* Testimonial Text */}
-            <p className="text-lg md:text-xl text-white leading-relaxed mb-8 italic px-5">
-              "{testimonials[currentTestimonial].text}"
-            </p>
-
-            {/* Customer Info */}
-            <div className="flex items-center justify-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white font-semibold">
-                {testimonials[currentTestimonial].avatar}
-              </div>
-              <div className="text-left">
-                <h4 className="font-semibold text-white">
-                  {testimonials[currentTestimonial].name}
-                </h4>
-                <p className="text-gray-600 text-sm">
-                  {testimonials[currentTestimonial].location}
-                </p>
-              </div>
-            </div>
-            </div>
-            </div>
-          </motion.div>
-
-          {/* Navigation Dots */}
-          <div className="flex justify-center mt-8 space-x-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  index === currentTestimonial ? 'bg-accent' : 'bg-gray-900'
-                }`}
-              />
-            ))}
-          </div>
-          <div className="flex justify-center items-center mt-6 space-x-4">
-              <button
-                onClick={handlePrev}
-                className="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center transition"
-              >
-                <ChevronLeft className="w-6 h-6 text-gray-600" />
-              </button>
-              <button
-                onClick={handleNext}
-                className="w-12 h-12 bg-white rounded-full shadow flex items-center justify-center transition"
-              >
-                <ChevronRight className="w-6 h-6 text-gray-600" />
-              </button>
-            </div>
-
+    <section id="reviews" className="bg-[#e7f7f8]">
+      <div className="section-shell">
+        <div className="section-heading max-w-3xl">
+          <h2>{t('revamp.testimonials.title')}</h2>
+          <p>{t('revamp.testimonials.description')}</p>
+          <p className="mt-4 text-sm font-bold text-[#007d8a]">{t('revamp.testimonials.slideHint')}</p>
         </div>
-
-        {/* Stats */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
-        >
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">10,000+</div>
-            <div className="text-gray-600">Happy Families</div>
+        <div {...handlers} className="mt-10 grid touch-pan-y overflow-hidden rounded-2xl border border-[#c8eaed] bg-white shadow-[0_14px_32px_rgba(6,59,89,0.09)] lg:h-[440px] lg:grid-cols-[0.82fr_1.18fr]">
+          <div className="min-h-[300px] bg-[#063b59] p-6 sm:p-8 lg:min-h-0">
+            {image ? <AdvancedImage cldImg={image} alt={testimonial.name} className={`h-[252px] w-full rounded-xl object-cover sm:h-[340px] lg:h-full ${active === 0 ? 'object-top' : ''}`} /> : <iframe className="h-[252px] w-full rounded-xl sm:h-[340px] lg:h-full" src={testimonial.videoUrl} title={t('revamp.testimonials.videoTitle', { name: testimonial.name })} allow="encrypted-media; picture-in-picture" allowFullScreen />}
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">4.9/5</div>
-            <div className="text-gray-600">Customer Rating</div>
+          <div className="flex flex-col justify-between p-7 sm:p-10 lg:h-full">
+            <div>
+              <Play size={24} className="text-[#00a6b5]" aria-hidden="true" />
+              <blockquote className="mt-6 text-xl leading-9 text-[#274553] sm:text-2xl">“{testimonial.text}”</blockquote>
+              <div className="mt-8">
+                <p className="font-bold text-[#063b59]">{testimonial.name}</p>
+                <p className="mt-1 text-sm text-[#4f6470]">{testimonial.model}</p>
+              </div>
+            </div>
+            <div className="mt-8 flex items-center justify-between border-t border-[#d7e4e8] pt-5">
+              <p className="text-sm font-semibold text-[#4f6470]">{t('revamp.testimonials.position', { current: active + 1, total: testimonials.length })}</p>
+              <div className="flex gap-2" aria-label={t('revamp.testimonials.slideIndicator')}>
+                {testimonials.map((item, index) => <button key={item.name} type="button" onClick={() => setActive(index)} aria-label={t('revamp.testimonials.goTo', { name: item.name })} aria-current={index === active ? 'true' : undefined} className={`h-2.5 rounded-full transition-all ${index === active ? 'w-8 bg-[#007d8a]' : 'w-2.5 bg-[#b9dfe2] hover:bg-[#8ed8de]'}`} />)}
+              </div>
+              <div className="hidden gap-2 lg:flex">
+                <button className="rounded-lg border border-[#9ccad0] p-2 text-[#063b59] transition hover:bg-[#e7f7f8]" onClick={previous} aria-label={t('revamp.testimonials.previous')}><ChevronLeft size={20} /></button>
+                <button className="rounded-lg border border-[#9ccad0] p-2 text-[#063b59] transition hover:bg-[#e7f7f8]" onClick={next} aria-label={t('revamp.testimonials.next')}><ChevronRight size={20} /></button>
+              </div>
+            </div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">15 Years</div>
-            <div className="text-gray-600">Warranty</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">24/7</div>
-            <div className="text-gray-600">Support</div>
-          </div>
-        </motion.div> */}
+        </div>
       </div>
     </section>
   );
 };
 
-export default Testimonials; 
+export default Testimonials;

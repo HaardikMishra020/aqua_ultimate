@@ -1,84 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=League+Spartan:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-outline-black {
-    color: white;
-    -webkit-text-stroke: 2px black;
-  }
+:root {
+  --water-deep: #063b59;
+  --water-aqua: #00a6b5;
+  --water-mist: #e7f7f8;
+  --water-ink: #0b1f2a;
+  --water-line: #d7e4e8;
+  --water-muted: #4f6470;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  
+  html { scroll-behavior: smooth; }
+
   body {
-    font-family: 'Poppins', 'Inter', sans-serif;
-    color: #1A1A1A;
-    padding-top: 64px; /* Add padding to prevent navbar overlap */
+    margin: 0;
+    min-width: 320px;
+    background: #ffffff;
+    color: var(--water-ink);
+    font-family: 'Onest', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Gujarati', sans-serif;
   }
 
-  /* Better typography */
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-  }
-
-  p, span, div {
-    font-family: 'Inter', sans-serif;
-  }
+  * { box-sizing: border-box; }
+  ::selection { background: #b9edf1; color: var(--water-ink); }
+  :focus-visible { outline: 3px solid var(--water-aqua); outline-offset: 3px; }
+  h1, h2, h3, h4, p { margin-top: 0; }
+  h1, h2, h3, h4 { color: var(--water-deep); font-weight: 700; letter-spacing: -0.035em; }
+  a { text-underline-offset: 0.18em; }
+  button { font: inherit; }
+  section[id] { scroll-margin-top: 5.75rem; }
 }
 
 @layer components {
-  .font-cinzel {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-  }
-  .font-league {
-    font-family: 'League Spartan', sans-serif;
-    font-weight: 700;
-  }
-  .btn-primary {
-    @apply bg-black text-white px-8 py-3 rounded-md font-semibold hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl;
-  }
-  
-  .btn-secondary {
-    @apply bg-white text-black border-2 border-black px-8 py-3 rounded-md font-semibold hover:bg-black hover:text-white transition-all duration-300;
-  }
-  
-  .card {
-    @apply bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 p-5;
-  }
-  
-  .section-padding {
-    @apply py-16 px-4 sm:px-6 lg:px-8;
-  }
+  .section-shell { @apply mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8; }
+  .section-heading h2 { @apply text-3xl leading-tight sm:text-4xl md:text-5xl; }
+  .section-heading p { @apply mt-4 max-w-2xl text-base leading-7 text-[#4f6470] md:text-lg; }
 
-  /* Mobile navbar fix */
-  .mobile-nav-fix {
-    padding-top: 64px;
-  }
+  .button { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition duration-200 focus:outline-none; }
+  .button--primary { @apply bg-[#063b59] text-white shadow-[0_12px_28px_rgba(6,59,89,0.20)] hover:bg-[#0b4d70] hover:shadow-[0_16px_32px_rgba(6,59,89,0.28)]; }
+  .button--secondary { @apply border border-[#9ccad0] bg-white text-[#063b59] hover:border-[#063b59] hover:bg-[#e7f7f8]; }
 
-  .loader-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white; /* or your theme */
-    z-index: 9999;
-  }
+  .hero-shell { @apply overflow-hidden bg-[#e7f7f8] px-4 pb-6 pt-24 sm:px-6 lg:px-8; }
+  .hero-shell__grid { @apply mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-[#063b59] lg:grid-cols-[0.92fr_1.08fr]; }
+  .hero-copy { @apply px-6 py-10 sm:px-10 lg:px-14 lg:py-16; }
+  .hero-copy__product { @apply mb-4 text-sm font-bold text-[#a5e5e8]; }
+  .hero-copy h1 { @apply max-w-3xl text-4xl leading-[0.98] text-white sm:text-5xl lg:text-6xl; }
+  .hero-copy__lead { @apply mt-6 max-w-xl text-lg leading-8 text-[#d8eff0]; }
+  .model-picker { @apply mt-8 flex flex-wrap gap-3; }
+  .model-picker button { @apply rounded-xl border border-white/30 bg-transparent px-6 py-3 text-base font-bold text-white transition hover:border-white hover:bg-white/10; }
+  .model-picker button.is-selected { @apply border-white bg-white text-[#063b59]; }
+  .hero-copy__model-fit { @apply mt-4 flex flex-col gap-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm leading-6 text-[#d8eff0]; }
+  .hero-copy__model-fit strong { @apply text-xs font-bold uppercase tracking-[0.12em] text-[#a5e5e8]; }
+  .hero-copy__actions { @apply mt-6 flex flex-col gap-3 sm:flex-row; }
+  .hero-copy .button--primary { @apply bg-white text-[#063b59] hover:bg-[#d8f2f3]; }
+  .hero-copy .button--secondary { @apply border-white/60 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#063b59]; }
+  .hero-copy__support { @apply mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white; }
+  .hero-copy__support a { @apply inline-flex items-center gap-2 hover:text-[#a5e5e8]; }
+  .hero-visual { @apply relative isolate flex min-h-[350px] items-center justify-center overflow-hidden bg-[#d8f2f3] px-6 py-12 sm:min-h-[500px] lg:min-h-[620px]; }
+  .hero-visual::after { content: ''; position: absolute; right: -22%; top: -14%; width: 72%; aspect-ratio: 1; border-radius: 50%; background: #b4e5e7; }
+  .hero-visual__product { @apply relative z-10 max-h-[440px] w-full object-contain drop-shadow-[0_22px_26px_rgba(6,59,89,0.24)] sm:max-h-[560px]; }
+  .hero-visual__caption { @apply absolute left-5 top-5 z-20 rounded-xl border border-[#91cfd3] bg-white/90 px-4 py-3 text-[#063b59] shadow-[0_10px_24px_rgba(6,59,89,0.12)]; }
+  .hero-visual__caption span { @apply block text-xs font-bold text-[#007d8a]; }
+  .hero-visual__caption strong { @apply mt-1 block text-2xl tracking-[-0.04em]; }
+  .hero-visual__detail { @apply absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-xl bg-[#063b59] px-4 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,59,89,0.18)]; }
+  .hero-proof { @apply mx-auto mt-6 grid max-w-7xl gap-3 rounded-2xl border border-[#c8eaed] bg-white px-5 py-5 text-center text-sm font-bold text-[#063b59] sm:grid-cols-3 sm:divide-x sm:divide-[#8ed8de] sm:px-8; }
 
-  @media (max-width: 768px) {
-    .mobile-nav-fix {
-      padding-top: 80px;
-    }
-  }
-} 
+  .model-card { @apply overflow-hidden rounded-2xl border border-[#d7e4e8] bg-white shadow-[0_12px_30px_rgba(6,59,89,0.08)]; }
+  .model-card__visual { @apply border-b border-[#d7e4e8] bg-[#f4fbfb] p-6; }
+  .model-card__body { @apply p-6 sm:p-8; }
+  .model-card__label { @apply mb-2 text-sm font-bold text-[#007d8a]; }
+  .model-card h3 { @apply text-3xl; }
+  .model-card__body > p:not(.model-card__label) { @apply mt-3 leading-7 text-[#4f6470]; }
+  .model-card ul { @apply my-6 space-y-3 text-sm text-[#274553]; }
+  .model-card li { @apply flex items-start gap-2; }
+  .model-card li svg { @apply mt-0.5 shrink-0 text-[#00a6b5]; }
+  .comparison-help { @apply mt-8 flex flex-col gap-5 rounded-2xl bg-[#063b59] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between; }
+  .comparison-help h3 { @apply text-2xl text-white; }
+  .comparison-help p { @apply mt-2 max-w-xl text-white/75; }
+  .comparison-help .button--secondary { @apply border-white/60 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#063b59]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

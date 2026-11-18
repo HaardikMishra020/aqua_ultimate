@@ -1,102 +1,40 @@
-import { motion } from "framer-motion";
-import { useTranslation } from 'react-i18next';
-import Goals from "../components/Goals";
+import { AdvancedImage } from '@cloudinary/react';
+import { scale } from '@cloudinary/url-gen/actions/resize';
 import { cld } from '../utils/cloudinary';
-import {AdvancedImage} from '@cloudinary/react';
-import { scale } from "@cloudinary/url-gen/actions/resize";
+
+const proofPoints = [
+  ['10,000+', 'Households reached'],
+  ['500+', 'Cities delivered to'],
+  ['2 years', 'Replacement warranty'],
+];
 
 export default function AboutUs() {
-  const { t } = useTranslation();
-  const cldAboutbg=cld.image(`about-bg_vpmhuo`).format("auto").quality("auto").resize(scale().width(500))
-  const cldAbout01=cld.image(`about-01_v8qtig`).format("auto").quality("auto").resize(scale().width(500))
-  const cldAbout02=cld.image(`about-02_dhczwo`).format("auto").quality("auto").resize(scale().width(500))
+  const teamImage = cld.image('about-01_v8qtig').format('auto').quality('auto').resize(scale().width(900));
 
   return (
-    <section className="relative bg-gray-50 py-12">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-      <AdvancedImage key={cldAboutbg} cldImg={cldAboutbg}
-          className="w-full h-80 object-cover object-[50%_55%]"
-        />
-      </div>
-
-      {/* Overlay Card */}
-      <div className="relative max-w-6xl mx-auto mt-60 bg-text rounded-2xl shadow-lg p-8 text-center">
-        {/* Heading */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-white mb-8"
-        >
-          {t('aboutUs.heading')}
-        </motion.h2>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold text-white mb-4"
-        >
-          {t('aboutUs.subheading')}
-        </motion.h2>
-
-        {/* Images + Text Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-        >
-          <div>
-          <AdvancedImage key={cldAbout01} cldImg={cldAbout01}
-              className="w-full h-[75vh] object-cover rounded-lg shadow"
-            />
-          </div>
-          <div>
-            <div className="text-lg text-white my-5">
-              {t('aboutUs.desc')}
-            </div>
-            <AdvancedImage key={cldAbout02} cldImg={cldAbout02}
-              className="w-full h-64 object-cover rounded-lg shadow"
-            />
-          </div>
-        </motion.div>
-
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-3 gap-6 my-12"
-        >
-          <div className="text-center">
-            <div className="text-3xl font-bold text-white mb-2">10,000+</div>
-            <div className="text-sm text-white">{t('aboutUs.stats.families')}</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-white mb-2">25+</div>
-            <div className="text-sm text-white">{t('aboutUs.stats.cities')}</div>
-          </div>
-          <div className="text-center col-span-2 md:col-span-1">
-            <div className="text-3xl font-bold text-white mb-2">4.9★</div>
-            <div className="text-sm text-white">{t('aboutUs.stats.rating')}</div>
-          </div>
-        </motion.div>
-
-        {/* Goals Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <Goals />
-        </motion.div>
+    <section className="bg-[#f4fbfb] pt-20">
+      <div className="section-shell grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#007d8a]">About Aqua Ultimate</p>
+          <h1 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl">Practical water solutions for everyday homes.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-[#4f6470]">
+            Aqua Ultimate offers water conditioners alongside RO systems, filters and softeners. Our nationwide focus is helping homeowners discover the right water conditioner for their home.
+          </p>
+          <p className="mt-4 max-w-xl leading-7 text-[#4f6470]">
+            We keep product information, warranty details and installation guidance easy to find so you can make a considered choice before buying on Amazon.
+          </p>
+          <dl className="mt-8 grid grid-cols-3 divide-x divide-[#b9dde1] rounded-2xl border border-[#c8eaed] bg-white px-3 py-5 sm:px-5">
+            {proofPoints.map(([value, label]) => (
+              <div className="px-3 text-center sm:px-5" key={label}>
+                <dt className="text-xl font-extrabold text-[#063b59] sm:text-2xl">{value}</dt>
+                <dd className="mt-1 text-xs font-semibold leading-5 text-[#4f6470]">{label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="overflow-hidden rounded-[2rem] border border-[#c8eaed] bg-white p-3 shadow-[0_20px_50px_rgba(6,59,89,0.12)]">
+          <AdvancedImage cldImg={teamImage} className="h-[380px] w-full rounded-[1.4rem] object-cover sm:h-[500px]" />
+        </div>
       </div>
     </section>
   );

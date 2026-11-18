@@ -1,78 +1,47 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
+import { MoveHorizontal } from 'lucide-react';
 import { cld } from '../utils/cloudinary';
-import {AdvancedImage} from '@cloudinary/react';
-import { scale } from "@cloudinary/url-gen/actions/resize";
+import { AdvancedImage } from '@cloudinary/react';
+import { scale } from '@cloudinary/url-gen/actions/resize';
 
 const BeforeAfterSlider = ({ before, after }) => {
-  const [sliderPosition, setSliderPosition] = useState(5);
-  const [isDragging, setIsDragging] = useState(false);
+  const [sliderPosition, setSliderPosition] = useState(50);
 
-  const handleMove = (event) => {
-    if (!isDragging) return;
-
+  const updatePosition = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    const clientX = event.touches ? event.touches[0].clientX : event.clientX; // 👈 support touch
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percent = Math.max(0, Math.min((x / rect.width) * 100, 100));
-
-    setSliderPosition(percent);
+    const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+    setSliderPosition(Math.max(0, Math.min(((clientX - rect.left) / rect.width) * 100, 100)));
   };
 
-
-  const handleStart = () => setIsDragging(true); // mouseDown + touchStart
-  const handleEnd = () => setIsDragging(false);  // mouseUp + touchEnd
-  const cldImgBef=cld.image(`${before.imageUrl}`).format("auto").quality("auto").resize(scale().width(500))
-  const cldImgAft=cld.image(`${after.imageUrl}`).format("auto").quality("auto").resize(scale().width(500))
+  const beforeImage = cld.image(before.imageUrl).format('auto').quality('auto').resize(scale().width(720));
+  const afterImage = cld.image(after.imageUrl).format('auto').quality('auto').resize(scale().width(720));
 
   return (
-    <div className="relative" onMouseUp={handleEnd} onTouchEnd={handleEnd}>
+    <div className="relative mx-auto h-[360px] w-full max-w-[560px] overflow-hidden rounded-3xl border border-white/50 shadow-[0_20px_42px_rgba(6,59,89,0.18)] sm:h-[460px]">
       <div
-        className="relative 
-    w-[90vw] h-[40vh]    /* default: small screens → wide and short */
-    sm:w-[80vw] sm:h-[50vh] 
-    lg:w-[30vw] lg:h-[60vh]   /* large screens → original size */
-    rounded-2xl m-auto overflow-hidden select-none"
-        onMouseMove={handleMove}
-        onMouseDown={handleStart}
-        onTouchMove={handleMove}
-        onTouchStart={handleStart}
+        className="absolute inset-0 cursor-ew-resize touch-none select-none"
+        onPointerDown={updatePosition}
+        onPointerMove={(event) => { if (event.buttons === 1) updatePosition(event); }}
+        onTouchMove={updatePosition}
+        role="slider"
+        tabIndex="0"
+        aria-label="Compare household water-use images"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={Math.round(sliderPosition)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') setSliderPosition((value) => Math.max(0, value - 5));
+          if (event.key === 'ArrowRight') setSliderPosition((value) => Math.min(100, value + 5));
+        }}
       >
-        {/* Before Image */}
-        <div className="absolute inset-0">
-          <AdvancedImage key={cldImgBef} cldImg={cldImgBef}
-            className="w-full h-full object-cover"
-          />
-          {/* Before Label */}
-          <span className="absolute top-3 right-3 bg-black/60 text-white text-sm px-2 py-1 rounded">
-            {before.title}
-          </span>
+        <AdvancedImage cldImg={beforeImage} alt={before.title} className="h-full w-full object-cover" />
+        <span className="absolute right-4 top-4 rounded-lg bg-[#063b59]/90 px-3 py-1.5 text-sm font-bold text-white">{before.title}</span>
+        <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}>
+          <AdvancedImage cldImg={afterImage} alt={after.title} className="h-full w-full object-cover" />
+          <span className="absolute left-4 top-4 rounded-lg bg-white/95 px-3 py-1.5 text-sm font-bold text-[#063b59]">{after.title}</span>
         </div>
-
-        {/* After Image (clipped) */}
-        <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-        >
-          <AdvancedImage key={cldImgAft} cldImg={cldImgAft}
-            className="w-full h-full object-cover"
-          />
-          {/* After Label */}
-          <span className="absolute top-3 left-3 bg-black/60 text-white text-sm px-2 py-1 rounded">
-            {after.title}
-          </span>
-        </div>
-
-        {/* Slider Handle */}
-        <div
-          className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize"
-          style={{ left: `calc(${sliderPosition}% - 1px)` }}
-        >
-          <div className="bg-white absolute rounded-full h-10 w-10 -left-4 top-1/2 -translate-y-1/2">
-          <div className="flex mt-3 justify-center items-center gap-1 text-gray-700 text-xs">
-            <span>◀</span>
-            <span>▶</span>
-            </div>
-            </div>
+        <div className="absolute bottom-0 top-0 w-1 bg-white" style={{ left: `calc(${sliderPosition}% - 2px)` }}>
+          <span className="absolute -left-5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#063b59] shadow-lg"><MoveHorizontal size={20} aria-hidden="true" /></span>
         </div>
       </div>
     </div>

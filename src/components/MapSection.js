@@ -56,12 +56,12 @@ const MapSection = () => {
   }, [t]);
 
   return (
-    <section className="bg-blue-50 py-12" id="maps">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section className="bg-[#f4fbfb] py-16 md:py-24" id="maps">
+      <div className="section-shell py-0">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Map Container - Left Side */}
           <div className="relative order-2 lg:order-1">
-            <div className="bg-white rounded-2xl shadow-lg p-8 relative overflow-hidden">
+            <div className="relative overflow-hidden rounded-3xl border border-[#c8eaed] bg-[#e7f7f8] p-5 shadow-[0_18px_40px_rgba(6,59,89,0.10)] sm:p-8">
               {/* India Map SVG */}
               <div className="relative w-full h-100 lg:h-120">
               <svg baseprofile="tiny" fill="#6f9c76" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" version="1.2"  viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
@@ -244,14 +244,14 @@ const MapSection = () => {
                         initial={{ scale: 0, opacity: 0.8 }}
                         animate={{ scale: 3, opacity: 0 }}
                         transition={{ duration: 2, ease: "easeOut" }}
-                        className="absolute w-4 h-4 bg-blue-500 rounded-full"
+                        className="absolute h-4 w-4 rounded-full bg-[#00a6b5]"
                         style={{ left: '-8px', top: '-8px' }}
                       />
                       
                       {/* Center Dot */}
                       <div className="relative">
-                        <div className="w-4 h-4 bg-blue-600 rounded-full shadow-lg" />
-                        <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                        <div className="h-4 w-4 rounded-full bg-[#007d8a] shadow-lg" />
+                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#063b59] px-2 py-1 text-xs text-white">
                           {point.city}
                         </div>
                       </div>
@@ -261,14 +261,14 @@ const MapSection = () => {
               </div>
 
               {/* Map Legend */}
-              <div className="mt-6 flex items-center justify-center space-x-6 text-sm text-gray-600">
+              <div className="mt-6 flex items-center justify-center space-x-6 text-sm text-[#4f6470]">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                  <span>Major Cities</span>
+                  <div className="h-3 w-3 rounded-full bg-[#00a6b5]"></div>
+                  <span>{t('revamp.map.legendIndia')}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-blue-600 rounded-full animate-pulse"></div>
-                  <span>Active Customers</span>
+                  <div className="h-3 w-3 rounded-full bg-[#007d8a] animate-pulse"></div>
+                  <span>{t('revamp.map.legendHouseholds')}</span>
                 </div>
               </div>
             </div>
@@ -283,31 +283,27 @@ const MapSection = () => {
               viewport={{ once: true }}
             >
               <div className="flex items-center justify-center lg:justify-start mb-6">
-                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                <div className="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#007d8a]">
                   <Users size={24} className="text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                  {t('mapSection.heading')}
-                </h2>
+                <h2 className="text-3xl font-bold text-[#063b59] md:text-4xl">{t('revamp.map.title')}</h2>
               </div>
                   
-              <p className="text-md md:text-lg text-gray-600 mb-8 leading-relaxed">
-                {t('mapSection.paragraph')}
-              </p>
+              <p className="mb-8 text-base leading-8 text-[#4f6470] md:text-lg">{t('revamp.map.description')}</p>
 
               {/* Stats */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">10,000+</div>
-                  <div className="text-sm text-gray-600">{t('mapSection.stats.happyFamilies')}</div>
+                  <div className="text-3xl font-bold text-[#007d8a] mb-2">10,000+</div>
+                  <div className="text-sm text-[#4f6470]">{t('revamp.map.households')}</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">25+</div>
-                  <div className="text-sm text-gray-600">{t('mapSection.stats.citiesCovered')}</div>
+                  <div className="text-3xl font-bold text-[#007d8a] mb-2">500+</div>
+                  <div className="text-sm text-[#4f6470]">{t('revamp.map.cities')}</div>
                 </div>
                 <div className="text-center col-span-2 md:col-span-1">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">4.9★</div>
-                  <div className="text-sm text-gray-600">{t('mapSection.stats.customerRating')}</div>
+                  <div className="text-3xl font-bold text-[#007d8a] mb-2">4.0+</div>
+                  <div className="text-sm text-[#4f6470]">{t('revamp.map.rating')}</div>
                 </div>
               </div>
 

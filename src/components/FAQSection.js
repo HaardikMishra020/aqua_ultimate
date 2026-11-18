@@ -15,7 +15,7 @@ const FAQSection = () => {
   };
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '9219265755'; // Replace with actual WhatsApp number
+    const phoneNumber = '919219265755';
     const message = encodeURIComponent('Hi! I\'m interested in Aqua Ultimate Water Conditioner. Can you provide more information?');
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
     window.open(whatsappUrl, '_blank');
@@ -26,7 +26,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section id = "faqs" className="bg-blue-900 py-12">
+    <section id="faqs" className="bg-[#063b59] py-16 md:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -37,14 +37,14 @@ const FAQSection = () => {
           className="text-center mb-12"
         >
           <div className="flex items-center justify-center mb-6">
-            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+            <div className="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#007d8a]">
               <HelpCircle size={24} className="text-white" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white">
               {t('faqSection.title')}
             </h2>
           </div>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-lg text-[#d8eff0]">
             {t('faqSection.subtitle')}
           </p>
         </motion.div>
@@ -58,22 +58,25 @@ const FAQSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-lg shadow-lg overflow-hidden"
+              className="overflow-hidden rounded-2xl border border-[#c8eaed] bg-white shadow-[0_12px_28px_rgba(6,59,89,0.16)]"
             >
               {/* Question */}
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
+                id={`faq-question-${index}`}
+                aria-expanded={openFAQ === index}
+                aria-controls={`faq-answer-${index}`}
+                className="flex w-full items-center justify-between px-6 py-6 text-left transition-colors duration-200 hover:bg-[#f4fbfb]"
               >
-                <h3 className="text-lg font-semibold text-gray-900 pr-4">
+                <span className="pr-4 text-lg font-semibold text-[#063b59]">
                   {faq.q}
-                </h3>
+                </span>
                 <motion.div
                   animate={{ rotate: openFAQ === index ? 180 : 0 }}
                   transition={{ duration: 0.3 }}
                   className="flex-shrink-0"
                 >
-                  <ChevronDown size={20} className="text-blue-600" />
+                  <ChevronDown size={20} className="text-[#007d8a]" />
                 </motion.div>
               </button>
 
@@ -81,6 +84,9 @@ const FAQSection = () => {
               <AnimatePresence>
                 {openFAQ === index && (
                   <motion.div
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -88,8 +94,8 @@ const FAQSection = () => {
                     className="overflow-hidden"
                   >
                     <div className="px-6 pb-6">
-                      <div className="border-t border-gray-200 pt-4">
-                        <p className="text-gray-600 leading-relaxed">
+                      <div className="border-t border-[#d7e4e8] pt-4">
+                        <p className="leading-relaxed text-[#4f6470]">
                           {faq.a}
                         </p>
                       </div>
@@ -109,19 +115,19 @@ const FAQSection = () => {
           viewport={{ once: true }}
           className="text-center mt-12"
         >
-          <div className="bg-blue-800 rounded-lg p-8">
+          <div className="rounded-2xl border border-white/20 bg-white/10 p-8">
             <h3 className="text-2xl font-bold text-white mb-4">
               {t('faqSection.stillHaveQuestions')}
             </h3>
-            <p className="text-blue-100 mb-6">
+            <p className="mb-6 text-[#d8eff0]">
               {t('faqSection.supportDesc')}
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center">
             
-              <button className="flex gap-3 bg-white text-blue-900 px-8 py-3 rounded-md font-semibold hover:bg-gray-50 transition-colors" onClick={handleCall}>
+              <button className="button mx-auto bg-white text-[#063b59] hover:bg-[#d8f2f3]" onClick={handleCall}>
                 <Phone/><span>{t('faqSection.callUs')}</span>
               </button>
-              <button className="flex gap-3 bg-white border-2 border-white text-blue-900 px-8 py-3 rounded-md font-semibold hover:bg-white hover:text-blue-900 transition-colors" onClick={handleWhatsAppClick}>
+              <button className="button mx-auto bg-white text-[#063b59] hover:bg-[#d8f2f3]" onClick={handleWhatsAppClick}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-7 w-7"

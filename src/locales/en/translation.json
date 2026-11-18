@@ -131,7 +131,7 @@
     "subtitle": "Discover our comprehensive range of water treatment solutions designed to provide you with the purest, healthiest water possible.",
   "categories": ["Water Conditioner", "Whole House Water Filter", "RO System", "Water Softener"],
     "productNames": {
-      "1000 LPH Water Conditioner": "1000 LPH Water Conditioner",
+      "WC-1000": "WC-1000",
       "Manual 10": "Manual 10",
       "Manual 20": "Manual 20",
       "SF": "SF",
@@ -140,7 +140,7 @@
       "Industrial 1000 Ltr/hr": "Industrial 1000 Ltr/hr",
       "15 lph Alkaline": "15 lph Alkaline",
       "Under Sink": "Under Sink",
-      "650 LPH Water Conditioner": "650 LPH Water Conditioner",
+      "WC-650": "WC-650",
       "Shower Conditioner": "Shower Conditioner",
   "Water Softener": "Water Softener",
   "Easy Flush Sand Filter": "Easy Flush Sand Filter"
@@ -197,7 +197,7 @@
         "cta": "Get in Touch",
         "desc": "Have questions? We’re here to help.",
         "details": [
-          "Phone Number - +91-9219265755 , +91-7217438330",
+          "Phone Number - +91-9219265755",
           "Office Address - 73 Roshan Bagh, Dayal Bagh, Agra, Uttar Pradesh 282005",
           "Email Address - aquaultimate11@gmail.com"
         ],
@@ -243,5 +243,125 @@
     "privacyPolicy": "Privacy Policy",
     "disclaimer": "Disclaimer",
     "copyright": "© 2025 Aqua Ultimate. All rights reserved."
+  },
+  "revamp": {
+    "common": {
+      "compareModels": "Compare models",
+      "whatsappUs": "WhatsApp us",
+      "callUs": "Call us",
+      "warranty": "2-year replacement warranty",
+      "productLabel": "Aqua Ultimate water conditioner"
+    },
+    "proof": {
+      "cities": "Delivered to 500+ cities across India",
+      "rating": "Rated 4.0+ on Amazon",
+      "households": "10,000+ households reached"
+    },
+    "hero": {
+      "product": "Aqua Ultimate water conditioners",
+      "title": "Choose a better everyday water experience at home",
+      "lead": "Select your Aqua Ultimate model, compare the two household options, then check the current Amazon price when you are ready to buy.",
+      "pickerLabel": "Choose a product model",
+      "recommendedFor": "Recommended for",
+      "buyOnAmazon": "Buy {{model}} on Amazon",
+      "selectedModel": "Selected model"
+    },
+    "modelComparison": {
+      "title": "Choose your Aqua Ultimate model",
+      "description": "Both models are available nationwide on Amazon. Compare them, then check the current Amazon price before you buy.",
+      "imageAlt": "{{model}} water conditioner",
+      "modelDescription": "Aqua Ultimate water conditioner for household water lines.",
+      "models": {
+        "wc-650": {
+          "homeFit": "Suitable for homes up to 2 BHK",
+          "motorFit": "Compatible with tank-filling pumps up to 1 HP"
+        },
+        "wc-1000": {
+          "homeFit": "Suitable for homes larger than 2 BHK",
+          "motorFit": "Compatible with tank-filling pumps up to 2 HP"
+        }
+      },
+      "viewOnAmazon": "View {{model}} on Amazon",
+      "helpTitle": "Need help choosing?",
+      "helpDescription": "Call or WhatsApp the Aqua Ultimate team before placing your order."
+    },
+    "benefits": {
+      "title": "Aqua Ultimate, designed around the water your home uses every day",
+      "description": "Explore the practical reasons homeowners consider a water conditioner before choosing a model.",
+      "items": [
+        { "title": "Better Hair", "text": "Softer, healthier hair" },
+        { "title": "Skin Safe", "text": "Gentle on your skin" },
+        { "title": "Activate Soap", "text": "Soap lathers better" },
+        { "title": "Protect Clothes", "text": "Protect clothes from fading" },
+        { "title": "No Maintenance", "text": "Set it and forget it" },
+        { "title": "15 Year Life", "text": "Long-lasting performance" }
+      ]
+    },
+    "beforeAfter": {
+      "title": "See the Difference",
+      "description": "Use the slider to experience how Aqua Ultimate Water Conditioner improves your everyday life.",
+      "disclaimer": "* Images are illustrative representations of common hard-water concerns. Aqua Ultimate is not a medical treatment and does not diagnose, treat, cure or prevent any health condition. Individual results may vary.",
+      "slides": [
+        { "title": "Skin Transformation", "beforeTitle": "Before", "beforeDescription": "Hard water often leaves skin dry, itchy, and irritated. Daily showers can strip away natural oils, making your skin feel rough and uncomfortable.", "afterTitle": "After", "afterDescription": "With conditioned water, your skin stays naturally moisturized and smooth. Customers notice softer, healthier skin that feels nourished after every wash." },
+        { "title": "Hair Health", "beforeTitle": "Before", "beforeDescription": "Hard water causes mineral buildup that makes hair brittle, dull, and difficult to manage. Even good shampoos often fail to lather properly.", "afterTitle": "After", "afterDescription": "With conditioned water, hair feels softer, shinier, and easier to style. Customers experience healthier growth and fewer bad hair days." },
+        { "title": "Scale Buildup", "beforeTitle": "Before", "beforeDescription": "Hard water leads to heavy scale deposits inside pipes. Appliances like geysers and washing machines lose efficiency and often break down sooner due to clogging.", "afterTitle": "After", "afterDescription": "With conditioned water, scale buildup is prevented. Pipes and appliances last longer, and your bathroom looks cleaner with minimal maintenance." },
+        { "title": "Plants Growth", "beforeTitle": "Before", "beforeDescription": "Excess salts and minerals in hard water can hinder plant growth. Leaves turn yellow and soil becomes less fertile over time.", "afterTitle": "After", "afterDescription": "Using conditioned water helps plants absorb nutrients more effectively. The result is greener leaves, stronger roots, and faster, healthier growth." }
+      ]
+    },
+    "howItWorks": {
+      "title": "How Aqua Ultimate works against hard-water effects",
+      "description": "Follow the path of household water through the conditioner. This is a simple visual overview of the intended conditioning process, not a drinking-water treatment claim.",
+      "diagramTitle": "Animated water flow through Aqua Ultimate",
+      "diagramDescription": "A simple two-stage water-conditioner diagram showing household water entering, passing through two internal stages, and continuing to household outlets.",
+      "inputLabel": "Hard water",
+      "outputLabel": "Soft conditioned water",
+      "stageOneLabel": "Stage 1",
+      "stageTwoLabel": "Stage 2",
+      "controlsLabel": "How Aqua Ultimate works controls",
+      "replay": "Replay animation",
+      "legendMinerals": "Hard water minerals (Ca, Mg)",
+      "legendWater": "Water molecules",
+      "legendField": "Magnetic field",
+      "stages": [
+        { "label": "Water enters", "title": "Water enters the conditioner", "description": "Household water flows through the Aqua Ultimate water conditioner from the main water line." },
+        { "label": "Stage 1", "title": "Stage 1", "description": "This stage transforms hard water minerals like Calcium (Ca) and Magnesium (Mg) into ultra-fine particles. That means your soap and detergent lather better—giving you up to 2x more effective cleaning with less effort" },
+        { "label": "Stage 2", "title": "Stage 2", "description": "This stage uses a powerful magnetic field to polarise water molecules. The result—hard water minerals don’t cling to your skin or hair, leaving you with softer, shinier hair and clearer, healthier skin" },
+        { "label": "Water exits", "title": "Water continues through the home", "description": "Conditioned household water continues to bathing, washing and cleaning outlets. It is not intended to make water drinkable." }
+      ]
+    },
+    "products": {
+      "title": "More from Aqua Ultimate",
+      "description": "Explore the broader water-treatment range. WC-650 and WC-1000 remain the models available for nationwide Amazon purchase.",
+      "askAbout": "Enquiry",
+      "categoriesLabel": "Product categories",
+      "comingSoon": "Coming soon",
+      "priceLabel": "Price"
+    },
+    "map": {
+      "legendIndia": "Across India", "legendHouseholds": "Households reached", "title": "Made for homes across India",
+      "description": "Aqua Ultimate water conditioners are delivered to households in 500+ cities across India. Select a model, see how it fits your water line and buy through Amazon when you are ready.",
+      "households": "Households reached", "cities": "Cities delivered", "rating": "Rated on Amazon"
+    },
+    "waterInfo": {
+      "videoTitle": "Aqua Ultimate installation video", "playVideo": "Play Aqua Ultimate installation video", "previewAlt": "Aqua Ultimate installation video preview"
+    },
+    "navigation": {
+      "models": "Models", "howItWorks": "How it works", "reviews": "Reviews", "support": "Support", "guides": "Guides", "about": "About", "viewModels": "View models"
+    },
+    "footer": {
+      "companyDesc": "Aqua Ultimate offers water-conditioning products for households dealing with hard water. Compare models, installation details and warranty terms.",
+      "models": "WC-650 & WC-1000", "installationGuidance": "Installation guidance", "customerStories": "Customer stories", "productRange": "Product range", "guides": "Hard-water guides",
+      "supportTitle": "Need product support?", "supportDesc": "Call or WhatsApp our team for help with model selection, installation or warranty."
+    },
+    "testimonials": {
+      "title": "Customer stories", "description": "Watch and read experiences shared by Aqua Ultimate customers.",
+      "videoTitle": "{{name}} video testimonial", "position": "{{current}} of {{total}}", "previous": "Previous customer story", "next": "Next customer story", "slideHint": "Swipe, drag or choose a story below", "slideIndicator": "Customer-story slide selector", "goTo": "Show {{name}}'s story",
+      "items": [
+        { "name": "Mr. Harish Kumar", "model": "Aqua Ultimate customer", "text": "Aqua Ultimate Water Conditioner has completely transformed our water quality. My skin feels so much softer and my hair is no longer dry and frizzy. The installation was simple and the results were immediate." },
+        { "name": "Mr. Anil Solanki", "model": "Aqua Ultimate customer", "text": "After struggling with hard water for years, this product was a game-changer. Our bathroom tiles stay clean, appliances last longer, and the water feels amazing." },
+        { "name": "Mr. Vinod Bhadauria", "model": "Aqua Ultimate customer", "text": "I was skeptical at first, but the difference is noticeable. Our clothes feel softer after washing, and Aqua Ultimate has made a clear difference for our household." },
+        { "name": "Ms. Swati Singh", "model": "Aqua Ultimate customer", "text": "I have been using Aqua Ultimate Water Conditioner for 2 years now. The water feels softer, my hair does not get dry anymore, and even my washing machine is running better." }
+      ]
+    }
   }
 }
