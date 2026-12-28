@@ -53,6 +53,7 @@ export default function ProductPage() {
           <BulletList items={[
             'Salt-based softener: removes calcium and magnesium by ion exchange, but needs salt and regeneration.',
             'TAC conditioner: uses a media bed to form scale crystals. The media has a limited life. Aqua Ultimate does not use TAC.',
+            'Tank cartridge: hangs in the overhead tank with no plumbing, but has to be replaced regularly.',
             'Electronic descaler: applies a signal to the pipe and needs a power supply.',
           ]} />
         </PageSection>

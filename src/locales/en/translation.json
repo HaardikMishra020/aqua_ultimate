@@ -277,7 +277,7 @@
           "motorFit": "Compatible with tank-filling pumps up to 1 HP"
         },
         "wc-1000": {
-          "homeFit": "Suitable for homes larger than 2 BHK",
+          "homeFit": "Suitable for homes of 2 BHK and larger",
           "motorFit": "Compatible with tank-filling pumps up to 2 HP"
         }
       },
@@ -351,7 +351,7 @@
     },
     "footer": {
       "companyDesc": "Aqua Ultimate offers water-conditioning products for households dealing with hard water. Compare models, installation details and warranty terms.",
-      "models": "WC-650 & WC-1000", "prices": "Models and prices", "installationGuidance": "Installation guidance", "customerStories": "Customer stories", "productRange": "Product range", "guides": "Hard-water guides",
+      "models": "WC-650 & WC-1000", "prices": "Models and prices", "cities": "Advice by city", "installationGuidance": "Installation guidance", "customerStories": "Customer stories", "productRange": "Product range", "guides": "Hard-water guides",
       "supportTitle": "Need product support?", "supportDesc": "Call or WhatsApp our team for help with model selection, installation or warranty."
     },
     "testimonials": {

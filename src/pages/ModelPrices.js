@@ -22,7 +22,7 @@ export default function ModelPrices() {
       <Navbar home={false} />
       <main className="mx-auto max-w-4xl px-4 pb-20 pt-32 sm:px-6">
         <h1 className="text-4xl leading-tight sm:text-5xl">Salt-Free Water Conditioner Price in India: WC-650 and WC-1000</h1>
-        <p className="mt-6 text-lg leading-8 text-[#4f6470]">Aqua Ultimate salt-free water conditioners cost {formatPrice(small.price)} for the WC-650 and {formatPrice(large.price)} for the WC-1000. The WC-650 suits homes up to 2 BHK, and the WC-1000 suits larger homes.</p>
+        <p className="mt-6 text-lg leading-8 text-[#4f6470]">Aqua Ultimate salt-free water conditioners cost {formatPrice(small.price)} for the WC-650 and {formatPrice(large.price)} for the WC-1000. The WC-650 suits homes up to 2 BHK, and the WC-1000 suits homes of 2 BHK and larger.</p>
         <p className="mt-3 text-sm text-[#4f6470]">Prices updated {PRICES_UPDATED}. Amazon shows the current price.</p>
 
         <div className="mt-10 overflow-x-auto rounded-2xl border border-[#d7e4e8]">
@@ -48,6 +48,7 @@ export default function ModelPrices() {
         <PageSection title="Installation and running costs">
           <p>A local plumber can fit either model with the CPVC sockets supplied. There is no salt, filter or other consumable to buy, and no routine servicing.</p>
           <p className="mt-4"><Link to="/blog/water-conditioner-installation-guide" className="font-bold text-[#007d8a] hover:text-[#063b59]">Read the installation checklist</Link></p>
+          <p className="mt-2"><Link to="/blog/whole-house-water-conditioner-3-bhk-4-bhk" className="font-bold text-[#007d8a] hover:text-[#063b59]">See the 3 and 4 BHK size and cost guide</Link></p>
         </PageSection>
         <PageSection title="Common questions"><Faqs items={PRICE_FAQS} /></PageSection>
       </main>

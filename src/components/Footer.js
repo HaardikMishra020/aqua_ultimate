@@ -59,6 +59,7 @@ const Footer = () => {
               <li><a href={sectionHref('#reviews')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.customerStories')}</a></li>
               <li><a href={sectionHref('#products')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.productRange')}</a></li>
               <li><Link to="/blog" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.guides')}</Link></li>
+              <li><Link to="/cities" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.cities')}</Link></li>
             </ul>
           </div>
 

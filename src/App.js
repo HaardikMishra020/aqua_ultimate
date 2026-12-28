@@ -15,6 +15,8 @@ const BlogIndex = lazy(() => import("./pages/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const ModelPrices = lazy(() => import("./pages/ModelPrices"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
+const CityIndex = lazy(() => import("./pages/CityIndex"));
+const CityPage = lazy(() => import("./pages/CityPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // The router is supplied by index.js in the browser and by src/prerender.js at build time.
@@ -35,6 +37,8 @@ function App() {
           <Route path="/disclaimer" element={<Discl />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/cities" element={<CityIndex />} />
+          <Route path="/cities/:slug" element={<CityPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

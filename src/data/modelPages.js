@@ -19,7 +19,7 @@ const SPECS = {
   },
   'wc-1000': {
     flowRate: '1000 litres per hour',
-    homeSize: 'Homes larger than 2 BHK',
+    homeSize: 'Homes of 2 BHK and larger',
     pump: 'Tank-filling pumps up to 2 HP',
     inlet: '1 inch',
     waterSources: 'Borewell and overhead tank supply',
