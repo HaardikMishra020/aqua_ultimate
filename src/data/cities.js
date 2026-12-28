@@ -3,6 +3,10 @@ const IS_LIMITS = 'IS 10500, the Indian drinking-water standard, sets 200 mg/L a
 
 const REMOTE = (city) => `We support ${city} customers by phone and WhatsApp from Agra. Both models are sold on Amazon, where you can check delivery to your PIN code.`;
 
+// Figures worked out from the per-well readings in this file, using wells within 15 km of the city centre.
+const CGWB_2023 = { label: 'Central Ground Water Board (2023): Ground Water Quality of Unconfined Aquifers', url: 'https://cgwb.gov.in/sites/default/files/inline-files/final_nhs-wq_pre_2023_compressed.pdf' };
+const WELLS = (city, wells, range, middle) => `We checked the Central Ground Water Board's 2023 readings for ${wells} within 15 km of the centre of ${city}. Total hardness ranged from ${range}, with a middle value of ${middle}.`;
+
 export const cities = [
   {
     slug: 'agra', name: 'Agra',
@@ -135,6 +139,72 @@ export const cities = [
     local: REMOTE('Patna'),
     faqs: [['Is Patna borewell water hard?', 'It ranges from moderate to very hard. A study of the city found 156 to 760 mg/L.'], ['How do I take a borewell sample?', 'Run the pump for 5 to 10 minutes, then fill a clean bottle and send it to a laboratory promptly.']],
     sources: [{ label: 'American Journal of Water Resources (2015): Groundwater quality index of Patna', url: 'https://pubs.sciepub.com/ajwr/3/1/3/' }],
+  },
+  {
+    slug: 'nagpur', name: 'Nagpur',
+    summary: 'Every government-monitored well we checked near Nagpur was above the acceptable hardness limit. Homes on borewell water should expect some deposits and test their supply.',
+    waterHeading: 'How hard is groundwater in Nagpur?',
+    water: [WELLS('Nagpur', '10 wells', '260 to 480 mg/L', '380 mg/L'), `${IS_LIMITS} All 10 wells were above the acceptable limit and none was above the permissible limit.`],
+    adviceHeading: 'Choosing a conditioner in Nagpur',
+    advice: ['At 260 to 480 mg/L, a conditioner is worth comparing if you want to manage everyday deposits without salt.', 'If you need the hardness reading itself to fall, choose a salt-based softener instead.', 'In an independent house with a borewell, check the pump rating: WC-650 up to 1 HP, WC-1000 up to 2 HP.', 'Test for nitrate before drinking borewell water. Three of the 10 wells were above the 45 mg/L limit, and a conditioner does not remove it.'],
+    local: REMOTE('Nagpur'),
+    faqs: [['Is Nagpur borewell water hard?', 'Usually, yes. All 10 government-monitored wells within 15 km of the city centre measured 260 to 480 mg/L in 2023.'], ['Which areas near Nagpur had the hardest water?', 'Among the wells we checked, Ringnabodi measured 480 mg/L, Kamptee 470 mg/L and Koradi 450 mg/L. One well does not represent a whole area.']],
+    sources: [CGWB_2023],
+  },
+  {
+    slug: 'chhatrapati-sambhajinagar', name: 'Chhatrapati Sambhajinagar (Aurangabad)',
+    summary: 'Groundwater in Chhatrapati Sambhajinagar, formerly Aurangabad, is hard in the city and much harder at some wells to the east. Test before choosing a conditioner.',
+    waterHeading: 'How hard is groundwater in Chhatrapati Sambhajinagar?',
+    water: [WELLS('Chhatrapati Sambhajinagar', 'eight wells', '290 to 950 mg/L', '393 mg/L'), `${IS_LIMITS} All eight wells were above the acceptable limit. The two above the permissible limit were at Shendra, 770 mg/L, and Nipani, 950 mg/L.`],
+    adviceHeading: 'Choosing a treatment in Chhatrapati Sambhajinagar',
+    advice: ['The five wells inside the city measured 290 to 490 mg/L. At that level, a conditioner is worth comparing for everyday deposits.', 'Around Shendra and Nipani, compare a salt-based softener first if your own test is also above 600 mg/L.', 'If you use tanker water in summer, test it separately because it may come from a different well.', 'Test drinking water for nitrate. Three of the eight wells were above the 45 mg/L limit.'],
+    local: REMOTE('Chhatrapati Sambhajinagar'),
+    faqs: [['Is Aurangabad borewell water hard?', 'Yes, in the wells monitored. Eight wells in and around the city measured 290 to 950 mg/L in 2023.'], ['Is a conditioner enough near Shendra?', 'It may not be. The monitored well at Shendra measured 770 mg/L. If your test is above 600 mg/L, compare a salt-based softener first.']],
+    sources: [CGWB_2023],
+  },
+  {
+    slug: 'coimbatore', name: 'Coimbatore',
+    summary: 'Borewell hardness in Coimbatore changes a lot between neighbourhoods, from fairly low to extremely high. Test your own borewell instead of using a city average.',
+    waterHeading: 'How hard is borewell water in Coimbatore?',
+    water: [WELLS('Coimbatore', '13 wells', '140 to 1,220 mg/L', '340 mg/L'), `${IS_LIMITS} Eleven of the 13 wells were above the acceptable limit and one was above the permissible limit.`],
+    adviceHeading: 'Choosing a conditioner in Coimbatore',
+    advice: ['Compare your area with care: Saravanampatti measured 140 mg/L, Singanallur 430 mg/L and Kuniyamuthur 565 mg/L. A nearby borewell can still differ.', 'If your home has separate taps for corporation and borewell water, test both. You may only need to treat the borewell line.', 'If your result is above 600 mg/L, compare a salt-based softener first.', 'Test for nitrate before drinking borewell water. Six of the 13 wells were above the 45 mg/L limit.'],
+    local: REMOTE('Coimbatore'),
+    faqs: [['Is Coimbatore borewell water hard?', 'Often, yes. Eleven of 13 government-monitored wells within 15 km of the city centre were above 200 mg/L in 2023.'], ['Should I treat both corporation and borewell water?', 'Test each one first. If only the borewell water is hard, fit the conditioner on that line.']],
+    sources: [CGWB_2023],
+  },
+  {
+    slug: 'madurai', name: 'Madurai',
+    summary: 'Most monitored wells near Madurai are hard, and some are too hard for a conditioner to be the first choice. A water test decides which treatment makes sense.',
+    waterHeading: 'How hard is groundwater in Madurai?',
+    water: [WELLS('Madurai', '11 wells', '100 to 810 mg/L', '420 mg/L'), `${IS_LIMITS} Ten of the 11 wells were above the acceptable limit and three were above the permissible limit.`],
+    adviceHeading: 'Choosing a treatment in Madurai',
+    advice: ['Do not rely on a neighbour\'s result. Two monitored wells at Valayankulam measured 290 and 810 mg/L.', 'Between 200 and 600 mg/L, a conditioner is worth comparing if deposits are your main concern.', 'Above 600 mg/L, compare a salt-based softener before you order.', 'Test drinking water for nitrate. Five of the 11 wells were above the 45 mg/L limit, and neither model removes it.'],
+    local: REMOTE('Madurai'),
+    faqs: [['Is Madurai borewell water hard?', 'Usually, yes. Ten of 11 government-monitored wells within 15 km of the city centre were above 200 mg/L in 2023.'], ['Conditioner or softener for Madurai water?', 'It depends on your result. Compare a conditioner between 200 and 600 mg/L, and a salt-based softener first above 600 mg/L.']],
+    sources: [CGWB_2023],
+  },
+  {
+    slug: 'tiruchirappalli', name: 'Tiruchirappalli (Trichy)',
+    summary: 'Most monitored wells around Tiruchirappalli are hard, and a few in the city are extremely hard. Check both hardness and TDS before choosing a treatment.',
+    waterHeading: 'How hard is groundwater in Tiruchirappalli?',
+    water: [WELLS('Tiruchirappalli', '15 wells', '125 to 2,245 mg/L', '395 mg/L'), `${IS_LIMITS} Thirteen of the 15 wells were above the acceptable limit and three were above the permissible limit.`],
+    adviceHeading: 'Choosing a treatment in Tiruchirappalli',
+    advice: ['Results vary by area: Srirangam measured 305 mg/L, Kattur 465 mg/L and Sembattu 695 mg/L.', 'If your water tastes salty, test TDS too. The hardest well also had very high electrical conductivity, a sign of dissolved salts that a conditioner does not lower.', 'Between 200 and 600 mg/L, compare the WC-650 and WC-1000 by home size and pump rating.', 'Above 600 mg/L, compare a salt-based softener first.'],
+    local: REMOTE('Tiruchirappalli'),
+    faqs: [['Is Trichy borewell water hard?', 'Usually, yes. Thirteen of 15 government-monitored wells within 15 km of the city centre were above 200 mg/L in 2023.'], ['Can a conditioner treat salty borewell water in Trichy?', 'No. It does not lower TDS. Use a treatment designed for salinity.']],
+    sources: [CGWB_2023],
+  },
+  {
+    slug: 'visakhapatnam', name: 'Visakhapatnam (Vizag)',
+    summary: 'Nine of the 10 monitored wells near Visakhapatnam were above the acceptable hardness limit. Homes near the coast should check for salty water as well.',
+    waterHeading: 'How hard is groundwater in Visakhapatnam?',
+    water: [WELLS('Visakhapatnam', '10 wells', '150 to 633 mg/L', '303 mg/L'), `${IS_LIMITS} Nine of the 10 wells were above the acceptable limit and one was above the permissible limit.`],
+    adviceHeading: 'Choosing a conditioner in Visakhapatnam',
+    advice: ['For hardness near the middle of this range, a conditioner is worth comparing if everyday deposits are your main concern.', 'Near the coast, test TDS and chloride as well. A conditioner does not treat salty water.', 'In a flat, ask your association whether the building uses municipal, borewell or tanker water, then test at your own tap.', 'If your result is above 600 mg/L, compare a salt-based softener first.'],
+    local: REMOTE('Visakhapatnam'),
+    faqs: [['Is Vizag borewell water hard?', 'Usually, yes. Nine of 10 government-monitored wells within 15 km of the city centre were above 200 mg/L in 2023.'], ['Which Vizag areas had harder water?', 'Among the wells we checked, Vepagunta measured 439 mg/L and Lawson\'s Bay 425 mg/L, while Peddagadili measured 150 mg/L. Test your own supply.']],
+    sources: [CGWB_2023],
   },
 ].map((city) => ({ ...city, path: `/cities/${city.slug}`, title: `Water Conditioner in ${city.name}: Local Water Hardness and Advice` }));
 
