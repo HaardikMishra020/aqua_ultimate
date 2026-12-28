@@ -9,7 +9,7 @@ export default function CityIndex() {
       <Navbar home={false} />
       <main className="section-shell pt-32">
         <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl">Water conditioner advice by city</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-[#4f6470]">Published groundwater figures for each city, and what they mean when choosing a conditioner.</p>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-[#4f6470]">Published water hardness figures for each city, and what they mean when choosing a conditioner.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {cities.map((city) => (
             <article key={city.slug} className="rounded-2xl border border-[#c8eaed] bg-white p-7">
