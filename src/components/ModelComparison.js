@@ -4,6 +4,7 @@ import { cld } from '../utils/cloudinary';
 import { AdvancedImage } from '@cloudinary/react';
 import { scale } from '@cloudinary/url-gen/actions/resize';
 import { NATIONAL_MODELS, SUPPORT_PHONE, getWhatsAppUrl } from '../data/products';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const ModelComparison = () => {
@@ -39,6 +40,7 @@ const ModelComparison = () => {
                 <button className="button button--primary w-full" onClick={() => openAmazon(model)}>
                   {t('revamp.modelComparison.viewOnAmazon', { model: model.name })} <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
+                <Link to={`/products/${model.id}`} className="button button--secondary mt-3 w-full">{t('revamp.modelComparison.viewSpecs', { model: model.name })}</Link>
               </div>
             </article>
           );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronDown, HelpCircle,  Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -81,15 +81,13 @@ const FAQSection = () => {
               </button>
 
               {/* Answer */}
-              <AnimatePresence>
-                {openFAQ === index && (
-                  <motion.div
+              <motion.div
                     id={`faq-answer-${index}`}
                     role="region"
                     aria-labelledby={`faq-question-${index}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
+                    aria-hidden={openFAQ !== index}
+                    initial={false}
+                    animate={openFAQ === index ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
@@ -100,9 +98,7 @@ const FAQSection = () => {
                         </p>
                       </div>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </motion.div>
             </motion.div>
           ))}
         </div>

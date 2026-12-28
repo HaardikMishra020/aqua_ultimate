@@ -1,4 +1,7 @@
+import { guides } from './guides';
+
 export const blogPosts = [
+  ...guides,
   {
     slug: 'hard-water-signs-at-home-india', title: 'Hard Water Signs at Home: A Detailed Guide for Indian Households', readTime: '10 min read',
     metaDescription: 'Learn how to identify hard water at home in India. Understand scale, soap scum, laundry, geyser and plumbing signs, then decide when to test your water.',

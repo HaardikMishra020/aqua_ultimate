@@ -52,11 +52,14 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-6">{t('footer.product')}</h3>
             <ul className="space-y-3">
-              <li><a href={sectionHref('#model-comparison')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.models')}</a></li>
+              <li><Link to="/water-conditioner-price" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.prices')}</Link></li>
+              <li><Link to="/products/wc-650" className="text-white/75 hover:text-white transition-colors">WC-650</Link></li>
+              <li><Link to="/products/wc-1000" className="text-white/75 hover:text-white transition-colors">WC-1000</Link></li>
               <li><a href={sectionHref('#how-it-works')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.installationGuidance')}</a></li>
               <li><a href={sectionHref('#reviews')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.customerStories')}</a></li>
               <li><a href={sectionHref('#products')} className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.productRange')}</a></li>
               <li><Link to="/blog" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.guides')}</Link></li>
+              <li><Link to="/cities" className="text-white/75 hover:text-white transition-colors">{t('revamp.footer.cities')}</Link></li>
             </ul>
           </div>
 
