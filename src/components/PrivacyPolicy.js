@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       {/* Overlay Card */}
       <div className="relative mx-auto max-w-4xl rounded-2xl bg-[#063b59] p-6 text-center shadow-[0_16px_40px_rgba(6,59,89,0.18)] sm:p-10">
         {/* Heading */}
-        <motion.h2
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
           className="text-4xl md:text-5xl font-bold text-white mb-8"
         >
           {t('privacyPolicy.heading')}
-        </motion.h2>
+        </motion.h1>
 
         {/* Content */}
         <motion.div

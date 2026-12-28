@@ -5,7 +5,14 @@
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "REACT_APP_META_PIXEL_ID"
 
+# The old sitemap listed /privacy, which never matched a page.
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy"
+  status = 301
+
+# Every real page is prerendered, so anything else is a genuine 404.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
